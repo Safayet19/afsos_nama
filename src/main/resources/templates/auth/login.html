@@ -85,7 +85,23 @@
                 <h2>Sign in to your workspace</h2>
                 <p>Continue your semester reflection journey.</p>
             </div>
+            <div class="auth-message auth-message-danger" th:if="${param.disabled}">
+                <svg class="icon">
+                    <use href="/images/ui-icons.svg#alert"></use>
+                </svg>
 
+                <div>
+                    <strong>Account disabled</strong>
+                    <span>
+            Your account has been disabled by an administrator.
+            Please contact
+            <a href="mailto:safayetullah019@gmail.com">
+                safayetullah019@gmail.com
+            </a>
+            for assistance.
+        </span>
+                </div>
+            </div>
             <div th:replace="~{fragments/messages :: messages}"></div>
             <div class="auth-message auth-message-danger" th:if="${param.error}">
                 <svg class="icon"><use href="/images/ui-icons.svg#alert"></use></svg>

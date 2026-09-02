@@ -8,7 +8,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
+import org.springframework.security.authentication.DisabledException;
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -39,6 +39,16 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login")
                         .defaultSuccessUrl("/dashboard", true)
+
+                        .failureHandler((request, response, exception) -> {
+
+                            if (exception instanceof DisabledException) {
+                                response.sendRedirect("/login?disabled");
+                            } else {
+                                response.sendRedirect("/login?error");
+                            }
+                        })
+
                         .permitAll()
                 )
                 .logout(logout -> logout
